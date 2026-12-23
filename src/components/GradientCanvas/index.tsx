@@ -8,10 +8,8 @@ import RadialPositionHandle from 'components/RadialPositionHandle';
 import { GradientType } from 'types/gradient';
 import { previewSizeFor } from '../../utils/breakpoint';
 import PreviewDimension from './PreviewDimension';
-import { previewScale } from '../../utils/preview';
+import { previewScale, type PreviewSize } from '../../utils/preview';
 import { previewDocument, previewStyles } from '../../utils/gradient';
-
-const FRAME_SOURCE = previewDocument('', false);
 
 type ExpandedPreview = {
   previewWidth: number;
@@ -28,7 +26,9 @@ const GradientCanvas = () => {
   const { previewWidth, previewHeight } = preview ?? editor;
   const [checkerboard, setCheckerboard] = useState(false);
   const [zoom, setZoom] = useState('fit');
-  const [available, setAvailable] = useState({ width: 800, height: 660 });
+  const [available, setAvailable] = useState<PreviewSize | null>(null);
+  // Seed the static preview once. Editing updates the stylesheet without reloading the iframe.
+  const [frameSource] = useState(() => previewDocument(responsiveCss, checkerboard));
   const stage = useRef<HTMLDivElement>(null);
   const expandButton = useRef<HTMLButtonElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
@@ -37,8 +37,13 @@ const GradientCanvas = () => {
   const horizontalPadding = expanded ? 32 : 48;
   const verticalPadding = expanded ? 32 : 24;
   const viewport = { width: previewWidth, height: previewHeight };
-  const fitting = previewScale('fit', viewport, available);
-  const scale = previewScale(zoom, viewport, available);
+  const fitting = previewScale('fit', viewport, available ?? viewport);
+  const scale = previewScale(zoom, viewport, available ?? viewport);
+  // Before ResizeObserver runs, fit the initial composition with container units.
+  const shellStyle = available ? { width: previewWidth * scale, height: previewHeight * scale } : {
+    width: `min(100cqw - ${horizontalPadding}px, (100cqh - ${verticalPadding}px) * ${previewWidth / previewHeight})`,
+    aspectRatio: `${previewWidth} / ${previewHeight}`,
+  };
   const layout = compositionLayout(sizing, viewport);
   const updatePreview = useCallback(() => {
     const style = frame.current?.contentDocument?.querySelector('style');
@@ -49,6 +54,23 @@ const GradientCanvas = () => {
     setPreview(null);
     requestAnimationFrame(() => expandButton.current?.focus());
   }, []);
+
+  // A prerendered frame may already have fired its load event before hydration.
+  const connectFrame = useCallback(() => {
+    const view = frame.current?.contentWindow;
+    if (!view) return;
+    view.onkeydown = event => {
+      if (frame.current?.closest('.expanded')) {
+        if (event.key === 'Escape') exitExpanded();
+        return;
+      }
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') {
+        event.preventDefault();
+        if (event.shiftKey) redo(); else undo();
+      }
+    };
+  }, [exitExpanded, redo, undo]);
+  useEffect(connectFrame, [connectFrame]);
 
   useEffect(() => {
     const element = stage.current;
@@ -94,7 +116,7 @@ const GradientCanvas = () => {
 
   const zoomSelector = (
     <select aria-label="Canvas zoom" value={zoom} onChange={event => setZoom(event.target.value)}>
-      <option value="fit">{expanded ? 'Fit' : `Fit (${Math.round(fitting * 100)}%)`}</option>
+      <option value="fit">{expanded || !available ? 'Fit' : `Fit (${Math.round(fitting * 100)}%)`}</option>
       <option value="100">100%</option><option value="75">75%</option><option value="50">50%</option><option value="25">25%</option>
     </select>
   );
@@ -120,25 +142,16 @@ const GradientCanvas = () => {
           <button type="button" className="icon-button exit-expanded" aria-label="Exit expanded canvas" title="Exit (Esc)" onClick={exitExpanded}><Icon name="close" /></button>
         </>,
       }} />
-      <div className="canvas-frame" data-zoom={zoom} ref={stage}>
+      <div className="canvas-frame" data-zoom={zoom} ref={stage} style={available ? undefined : { containerType: 'size' }}>
         <div className="canvas-surface" style={zoom === 'fit' ? undefined : {
           minWidth: previewWidth * scale + horizontalPadding,
           minHeight: previewHeight * scale + verticalPadding,
         }}>
-          <div className="preview-shell" style={{ width: previewWidth * scale, height: previewHeight * scale }}>
+          <div className="preview-shell" style={shellStyle}>
             <div id="canvas" className={checkerboard ? 'checkerboard' : ''}>
-              <iframe ref={frame} title="Gradient preview" sandbox="allow-same-origin" srcDoc={FRAME_SOURCE} style={{ width: previewWidth, height: previewHeight, transform: `scale(${scale})` }} onLoad={() => {
-                updatePreview();
-                const view = frame.current?.contentWindow;
-                if (!view) return;
-                view.onkeydown = event => {
-                  if (frame.current?.closest('.expanded')) {
-                    if (event.key === 'Escape') exitExpanded();
-                    return;
-                  }
-                  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') { event.preventDefault(); if (event.shiftKey) redo(); else undo(); }
-                };
-              }} />
+              <iframe ref={frame} title="Gradient preview" sandbox="allow-same-origin" srcDoc={frameSource}
+                style={available ? { width: previewWidth, height: previewHeight, transform: `scale(${scale})` } : { width: '100%', height: '100%' }}
+                onLoad={() => { updatePreview(); connectFrame(); }} />
             </div>
             {!expanded && previewWidth > 0 && previewHeight > 0 && selectedGradient?.visible && selectedGradient.type === GradientType.RADIAL && (
               <div className="composition-overlay">

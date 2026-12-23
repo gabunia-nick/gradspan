@@ -15,6 +15,7 @@ const App = () => {
       <Header />
       <main id="builder">
         <section id="inspector" aria-label="Gradient inspector">
+          <noscript>Enable JavaScript to edit gradients and export CSS.</noscript>
           <BreakpointIndicator />
           <LayersList />
           <GradientFactory />

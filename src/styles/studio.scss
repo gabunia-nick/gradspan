@@ -183,6 +183,12 @@ button.primary:hover:not(:disabled) {
   border-bottom: 1px solid var(--border);
 }
 
+#inspector > noscript {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 12px 20px;
+}
+
 .section-heading {
   display: flex;
   align-items: center;
