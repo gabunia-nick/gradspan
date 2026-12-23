@@ -1,10 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
   <defs>
-    <linearGradient id="color" x1="0" y1="0" x2="1" y2="1">
+    <clipPath id="tile"><rect width="32" height="32" rx="8"/></clipPath>
+    <linearGradient id="base" x2="1" y2=".85">
       <stop stop-color="#d5ff78"/>
-      <stop offset=".48" stop-color="#91d8bd"/>
-      <stop offset="1" stop-color="#626ceb"/>
+      <stop offset=".42" stop-color="#6cd9af"/>
+      <stop offset=".79" stop-color="#58adc4"/>
+      <stop offset="1" stop-color="#7280ff"/>
+    </linearGradient>
+    <radialGradient id="sea" cx="0" cy="1" r="1">
+      <stop stop-color="#078e7f"/>
+      <stop offset="1" stop-color="#28c3b2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="blue" gradientUnits="userSpaceOnUse" x1="17" y1="7" x2="28" y2="32">
+      <stop stop-color="#91dafa"/>
+      <stop offset=".3" stop-color="#80b5fe"/>
+      <stop offset=".78" stop-color="#8084f7"/>
+      <stop offset="1" stop-color="#4737c6"/>
+    </linearGradient>
+    <linearGradient id="lime" gradientUnits="userSpaceOnUse" x1="5" y1="0" x2="14" y2="25">
+      <stop stop-color="#d9ff60"/>
+      <stop offset=".6" stop-color="#8ee4a9"/>
+      <stop offset="1" stop-color="#91ffd5" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="letter" gradientUnits="userSpaceOnUse" x1="10" y1="6" x2="22" y2="26">
+      <stop offset="0" stop-color="#133e31"/>
+      <stop offset="0.55" stop-color="#031836"/>
+      <stop offset="1" stop-color="#080629"/>
     </linearGradient>
   </defs>
-  <ellipse cx="16" cy="16" rx="13" ry="14" fill="url(#color)" transform="rotate(-24 16 16)"/>
+  <g clip-path="url(#tile)">
+    <path fill="url(#base)" d="M0 0h32v32H0z"/>
+    <path fill="url(#sea)" d="M0 0h32v32H0z"/>
+    <ellipse cx="36" cy="36" rx="30" ry="29" fill="url(#blue)" stroke="#c0ffff" stroke-width=".8"/>
+    <ellipse cx="-5" cy="-6" rx="30" ry="31" fill="url(#lime)" stroke="#f0ffcc" stroke-width=".8"/>
+  </g>
+  <path fill="url(#letter)" fill-rule="evenodd" d="M20 5h4.5v17.5Q24.5 28 19 28H9v-4h9.5q1.5 0 1.5-1.5v-3C18.9 21 17 22 14.4 22 9.6 22 6 18.4 6 13.25S9.6 4.5 14.4 4.5C17 4.5 18.9 5.5 20 7V5ZM20 13.25a4.7 4.7 0 1 0-9.4 0 4.7 4.7 0 1 0 9.4 0Z"/>
 </svg>
