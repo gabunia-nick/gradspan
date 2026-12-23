@@ -6,6 +6,17 @@ This directory (`application/`) is the application and Git repository root. Run
 Git and npm commands here, rather than in its parent directory. Check
 `git status --short` before editing and preserve unrelated local changes.
 
+## Review artifacts
+
+Keep all agent-generated material made for user review outside the repository.
+Save design variants, mockups, screenshots, recordings, reports, and other
+review files in `../work/`. Use a system temporary directory for disposable
+scripts and test output. Never create, stage, or commit review artifacts here,
+even in ignored directories.
+
+Only include final assets that the application actually ships. Before committing,
+check `git status --short` and `git diff --cached --name-only` for stray files.
+
 ## Application
 
 Gradspan is a browser-based CSS gradient editor built with React 18, TypeScript,
@@ -72,7 +83,6 @@ Browser interactions and iframe media queries also need browser verification.
   breakpoint controls, overlays, and iframe layout.
 - `src/styles/abstract/`, `src/styles/assets/`, and `public/`: shared styles,
   font declarations, and static assets.
-- `design/studio/`: approved static design, screenshot, and design decisions.
 
 The editor opens with a sample composition. Changes and undo history live only
 in memory. Do not introduce gradient saving, accounts, project titles, or draft

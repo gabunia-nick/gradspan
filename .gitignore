@@ -12,6 +12,15 @@ dist
 dist-ssr
 *.local
 
+# Review artifacts belong outside this repository
+/design/
+/work/
+/mockups/
+/screenshots/
+/artifacts/
+/test-results/
+/playwright-report/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
