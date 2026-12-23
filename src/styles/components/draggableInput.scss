@@ -1,0 +1,25 @@
+.draggableInput {
+  cursor: ew-resize;
+}
+
+.draggableInput span {
+  margin-right: 0.25rem;
+}
+
+.draggableInput input {
+  border: 0;
+  color: blue;
+  cursor: ew-resize;
+  padding: 0;
+  outline: none;
+  user-select: none;
+}
+
+.draggableInput.selectDisabled input::selection {
+  background-color: transparent;
+}
+
+.draggableInput:not(.selectDisabled) input:is(:active, :focus) {
+  cursor: text;
+  text-decoration: underline;
+}

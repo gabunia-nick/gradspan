@@ -1,0 +1,299 @@
+#gradientSettings .appearance-settings {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+#gradientSettings input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+#gradientSettings .radius-fields {
+  display: grid;
+  gap: 10px;
+}
+
+#gradientSettings .radius-fields label {
+  flex: 1;
+}
+
+#gradientSettings .radius-fields input {
+  flex: 0 0 110px;
+}
+
+#transitionMidpoints .midpoint-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+#transitionMidpoints .pair-label {
+  font: 10px var(--mono);
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+#transitionMidpoints .draggable-input {
+  flex: 0 0 52px;
+}
+
+#transitionMidpoints .draggable-input label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+#transitionMidpoints .midpoint-slider {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  height: 10px;
+  border-radius: 4px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+#transitionMidpoints .midpoint-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  transform: rotate(45deg);
+  background: white;
+  border: 1px solid var(--accent);
+  box-shadow: 0 1px 3px #28382d33;
+}
+
+#transitionMidpoints .midpoint-slider::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  background: white;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+}
+
+#transitionMidpoints .midpoint-slider:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+#workspace .radial-size {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+#workspace .size-outline {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+#workspace .size-outline span {
+  position: absolute;
+  border: 1px dashed #ffffffcc;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #45684622;
+}
+
+#workspace .radius-handle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid #456846;
+  border-radius: 3px;
+  background: white;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  touch-action: none;
+  box-shadow: 0 0 0 3px #ffffff55;
+}
+
+#workspace .radius-handle::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+}
+
+#workspace .radius-handle.horizontal {
+  cursor: ew-resize;
+}
+
+#workspace .radius-handle.vertical {
+  cursor: ns-resize;
+}
+
+#transitionMidpoints .help {
+  margin: 16px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+#workspace .composition-sizing,
+#workspace .composition-sizing label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#workspace .composition-sizing label > span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+#workspace .composition-sizing select {
+  width: 118px;
+}
+
+.composition-popover {
+  z-index: 50;
+  width: min(300px, calc(100vw - 24px));
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 8px 30px #29472b26;
+}
+
+.composition-popover .popover-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.composition-popover h3 {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.composition-popover .draggable-input {
+  margin-top: 12px;
+}
+
+.composition-popover .draggable-input input {
+  width: 100px;
+}
+
+.composition-popover p {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+#workspace .composition-overlay {
+  position: absolute;
+  inset: -22px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#workspace .composition-handles {
+  position: absolute;
+  pointer-events: none;
+}
+
+@media (max-width: 1050px) {
+  #workspace .composition-sizing label > span {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  #workspace .composition-sizing {
+    gap: 4px;
+  }
+
+  #workspace .composition-sizing select {
+    width: 100px;
+  }
+
+  #workspace:not(.expanded) .canvas-actions {
+    flex-wrap: wrap;
+  }
+
+  #workspace:not(.expanded) .canvas-actions > select {
+    margin-left: auto;
+  }
+}
+
+#layersList .clear-all {
+  padding: 4px 0;
+  border-radius: 4px;
+  gap: 6px;
+  color: #95634d;
+  font-size: 11px;
+}
+
+#layersList .clear-all svg {
+  width: 14px;
+  height: 14px;
+}
+
+#layersList .clear-all:hover:not(:disabled) {
+  background: transparent;
+  color: #75472f;
+}
+
+.clear-composition-popover {
+  z-index: 50;
+  width: min(300px, calc(100vw - 24px));
+  padding: 18px;
+  border: 1px solid #dce3d7;
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 8px 30px #29472b26;
+}
+
+.clear-composition-popover h3 {
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.clear-composition-popover p {
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.clear-composition-popover .clear-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.clear-composition-popover button {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.clear-composition-popover .cancel-clear {
+  border: 1px solid #cbd6c6;
+  background: var(--surface);
+}
+
+.clear-composition-popover .confirm-clear {
+  background: #85583e;
+  color: #fff;
+}
+
+.clear-composition-popover .confirm-clear:hover {
+  background: #70462f;
+}

@@ -1,0 +1,51 @@
+import type { CompositionSizing } from 'types/sizing';
+import { createContext, useContext } from 'react';
+import type { GradientChanges, GradientLayer, GradientStopColor, GradientType } from 'types/gradient';
+import type { Breakpoint, BreakpointDefinition } from 'types/breakpoint';
+
+type GradientContextValue = {
+  gradients: GradientLayer[];
+  canClearComposition: boolean;
+  setDesktopFirst: (desktop: boolean) => void;
+  newComposition: () => void;
+  clearComposition: () => void;
+  breakpoints: Breakpoint[];
+  activeBreakpoint: Breakpoint;
+  previewWidth: number;
+  previewHeight: number;
+  responsiveCss: string;
+  sizing: CompositionSizing;
+  updateSizing: (changes: Partial<CompositionSizing>) => void;
+  setPreviewWidth: (width: number) => void;
+  setPreviewHeight: (height: number) => void;
+  selectBreakpoint: (id: string) => void;
+  addBreakpoint: (definition: BreakpointDefinition) => void;
+  updateBreakpoint: (id: string, definition: BreakpointDefinition) => void;
+  removeBreakpoint: (id: string) => void;
+  selectedGradient: GradientLayer | undefined;
+  canUndo: boolean;
+  canRedo: boolean;
+  selectGradient: (id: number) => void;
+  updateGradient: (id: number, changes: GradientChanges) => void;
+  changeGradientType: (id: number, type: GradientType) => void;
+  addGradient: (type: GradientType) => void;
+  removeGradient: (id: number) => void;
+  addStopColor: (id: number) => void;
+  removeStopColor: (id: number, stopId: number) => void;
+  updateStopColor: (id: number, stopId: number, changes: Partial<GradientStopColor>) => void;
+  sortGradients: (activeId: number, overId: number) => void;
+  sortStopColors: (id: number, activeId: number, overId: number) => void;
+  beginEdit: () => void;
+  beginDrag: () => void;
+  endEdit: () => void;
+  cancelEdit: () => void;
+  undo: () => void;
+  redo: () => void;
+};
+
+export const GradientContext = createContext<GradientContextValue | null>(null);
+export const useGradientContext = () => {
+  const value = useContext(GradientContext);
+  if (!value) throw new Error('Gradient editor controls must be inside GradientContextProvider.');
+  return value;
+};

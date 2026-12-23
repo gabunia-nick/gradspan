@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gradspan — 01-studio-refined</title><style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'IBM Plex Sans', Arial, sans-serif; font-size: 14px; -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; }
+button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; cursor: pointer; color: inherit; background: transparent; border: 0; }
+button:hover { filter: brightness(.94); }
+svg { width: 18px; height: 18px; flex-shrink: 0; }
+h1, h2, h3, p { margin: 0; }
+h2 { font-size: 14px; font-weight: 600; }
+h3 { font-size: 13px; font-weight: 500; }
+ol, ul { list-style: none; margin: 0; padding: 0; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.group { display: flex; align-items: center; gap: 12px; }
+.muted { color: var(--muted); }
+.mono, code { font-family: 'IBM Plex Mono', monospace; font-size: 11px; }
+.small { font-size: 11px; }
+.eyebrow { font-size: 10px; letter-spacing: 1.5px; font-weight: 600; text-transform: uppercase; }
+.badge { border: 1px solid var(--border); border-radius: 5px; padding: 4px 6px; font-size: 10px; }
+.swatch { display: inline-block; width: 24px; height: 24px; border-radius: 6px; background: var(--swatch); flex-shrink: 0; }
+.brand { display: flex; align-items: center; gap: 9px; font-family: 'Space Grotesk', sans-serif; font-size: 25px; font-weight: 600; letter-spacing: -1.4px; }
+.mark { display: inline-block; width: 27px; height: 29px; border-radius: 50% 50% 45% 45%; background: conic-gradient(from 40deg,#b0ef8f,#69c2cc,#626ceb,#d4ef8d,#b0ef8f); transform: rotate(-24deg); }
+.primary { background: var(--accent); color: var(--on-accent); border-radius: 7px; padding: 11px 17px; font-size: 12px; font-weight: 500; }
+.subtle { border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 12px; }
+.icon { width: 30px; height: 30px; padding: 5px; border-radius: 5px; }
+.field { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--border); border-radius: 6px; padding: 9px 10px; gap: 10px; font-size: 12px; }
+.field input { border: 0; outline: 0; width: 48px; background: transparent; color: inherit; text-align: right; }
+.segment { display: flex; padding: 3px; border-radius: 7px; gap: 3px; background: var(--recess); }
+.segment button { flex: 1; padding: 8px; font-size: 11px; border-radius: 5px; }
+.segment .active { background: var(--surface); box-shadow: 0 1px 4px #0000000a; }
+.ramp { height: 12px; border-radius: 5px; position: relative; background: linear-gradient(90deg,var(--color-a),var(--color-b),var(--color-c)); }
+.ramp i { position: absolute; top: -4px; height: 20px; width: 10px; background: white; border: 2px solid #3c4940; border-radius: 3px; }
+.art { position: relative; overflow: hidden; }
+.art-label { position: absolute; left: 24px; bottom: 24px; font-size: 11px; letter-spacing: 1px; }
+.stop { display: grid; grid-template-columns: 24px 1fr 47px 47px 18px; align-items: center; gap: 8px; font-size: 11px; }
+.stop input { width: 100%; border: 1px solid var(--border); background: transparent; color: inherit; border-radius: 5px; padding: 7px 3px; text-align: center; font-size: 11px; }
+.stop svg { width: 14px; color: var(--muted); }
+.stack { display: grid; gap: 10px; }
+.layer { display: flex; gap: 10px; align-items: center; padding: 12px; border: 1px solid var(--border); border-radius: 7px; }
+.layer .name { flex: 1; }
+.layer p { font-size: 10px; margin-top: 4px; color: var(--muted); }
+.thumb { width: 36px; height: 36px; border-radius: 6px; flex-shrink: 0; }
+.layer > svg { width: 14px; color: var(--muted); }
+.footer { display: flex; justify-content: space-between; align-items: center; height: 33px; padding: 0 20px; border-top: 1px solid var(--border); font-size: 10px; color: var(--muted); }
+
+
+:root { --surface:#fff; --recess:#f0f2ef; --border:#e3e7e1; --muted:#758076; --accent:#254b39; --on-accent:#fff; --color-a:#668cde; --color-b:#91d8bd; --color-c:#d5ff78; }
+body { color:#28382d; background:#f6f7f3; }
+header { height:76px; display:flex; align-items:center; justify-content:space-between; padding:0 30px; border-bottom:1px solid var(--border); background:#fff; }
+header .divider { width:1px; height:24px; background:var(--border); margin:0 14px; }
+header .group { gap:10px; }
+main { display:grid; grid-template-columns:326px minmax(0,1fr); min-height:792px; }
+#inspector { background:#fff; border-right:1px solid var(--border); }
+#inspector > section { padding:25px 23px; border-bottom:1px solid var(--border); }
+#inspector .row + .segment { margin-top:20px; }
+#inspector .layer { margin-top:10px; }
+#inspector .selected { background:#f0f5ed; border-color:#a7bba0; }
+#inspector .layer h3 { font-size:12px; }
+#inspector .subtle { width:100%; margin-top:12px; height:35px; border-style:dashed; color:#61735f; }
+#inspector .angle { display:flex; justify-content:space-between; align-items:center; margin-top:18px; }
+.dial { width:54px; height:54px; border:1px solid #c6d0c4; border-radius:50%; position:relative; background:repeating-conic-gradient(#b1bfae 0deg 2deg,transparent 2deg 30deg); box-shadow:inset 0 0 0 6px white; }
+.dial::before { content:''; position:absolute; inset:11px; border-radius:50%; background:#f1f4ee; }
+.dial::after { content:''; position:absolute; width:19px; height:2px; background:#446944; left:25px; top:25px; transform:rotate(-45deg); transform-origin:0 0; }
+#inspector .field { width:120px; }
+#inspector .ramp { margin:22px 4px; }
+.stop-head { display:grid; grid-template-columns:1fr 47px 47px 18px; gap:8px; margin:0 0 9px; color:var(--muted); font-size:9px; }
+#workspace { display:flex; flex-direction:column; padding:29px 42px 24px; background-image:radial-gradient(#dce2d8 .7px,transparent .7px); background-size:16px 16px; }
+#workspace .toolbar { margin-bottom:29px; }
+#workspace .toolbar h2 { font-size:12px; font-weight:500; }
+#workspace .toolbar button { background:#fff; }
+.art { flex:1; min-height:650px; border-radius:13px; box-shadow:0 14px 35px #2b493014,0 0 0 1px #2345290a; background:radial-gradient(ellipse at 18% 88%,#d5ff78 0%,#c9f894 20%,transparent 65%), radial-gradient(ellipse at 95% 9%,#82c9ee 0%,transparent 60%),linear-gradient(135deg,#668cde,#91d8bd); }
+@media(max-width:900px) { header { padding:0 18px; } main { grid-template-columns:270px 1fr; } #inspector > section { padding:20px 15px; } #workspace { display:flex; flex-direction:column; padding:28px 20px; } }
+</style></head><body>
+<header><div class="group"><div class="brand"><span class="mark"></span>gradspan<span style="color:#89a678">.</span></div></div><div class="group"><button class="icon muted" type="button" aria-label="undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 3 10l5 5M3 10h11a6 6 0 0 1 0 12"/></svg></button><button class="icon muted" type="button" aria-label="redo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 5 5 5-5 5M21 10H10a6 6 0 0 0 0 12"/></svg></button><span class="divider"></span><button class="primary" type="button" aria-label="Copy CSS"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Copy CSS</button></div></header>
+<main><section id="inspector" aria-label="Gradient inspector"><section><div class="row"><h2>Layers</h2><span class="mono muted">02</span></div><p class="muted small" style="margin:7px 0 18px">A little depth goes a long way.</p><ol><li class="layer selected"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="6" r=".8"/><circle cx="15" cy="6" r=".8"/><circle cx="9" cy="12" r=".8"/><circle cx="15" cy="12" r=".8"/><circle cx="9" cy="18" r=".8"/><circle cx="15" cy="18" r=".8"/></svg><span class="thumb" style="background:radial-gradient(at top right,#d5ff78,#91d8bd)"></span><div class="name"><h3>Soft light</h3><p>Radial · ellipse</p></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></li><li class="layer "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="6" r=".8"/><circle cx="15" cy="6" r=".8"/><circle cx="9" cy="12" r=".8"/><circle cx="15" cy="12" r=".8"/><circle cx="9" cy="18" r=".8"/><circle cx="15" cy="18" r=".8"/></svg><span class="thumb" style="background:linear-gradient(135deg,#668cde,#91d8bd)"></span><div class="name"><h3>Cool foundation</h3><p>Linear · 135°</p></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></li></ol><button class="subtle" type="button" aria-label="Add gradient layer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add gradient layer</button></section>
+<section><div class="row"><h2>Gradient</h2><button class="icon muted" type="button" aria-label="trash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/></svg></button></div><div class="segment"><button>Linear</button><button class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Radial</button></div><div class="row" style="margin-top:18px"><span class="small muted">Shape</span><div class="field">Ellipse <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg></div></div><div class="row" style="margin-top:12px"><span class="small muted">Position</span><div class="field mono">18% &nbsp; 88%</div></div></section>
+<section><div class="row"><h2>Color stops</h2><button class="icon" type="button" aria-label="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="ramp"><i style="left:0"></i><i style="left:48%"></i><i style="right:0"></i></div><div class="stop-head"><span>COLOR</span><span>FROM</span><span>TO</span></div><ol class="stack"><li class="stop"><span class="swatch" style="--swatch:#668cde"></span><span class="mono">#668CDE</span><input aria-label="Stop start" value="0%"><input aria-label="Stop end" value="0%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="6" r=".8"/><circle cx="15" cy="6" r=".8"/><circle cx="9" cy="12" r=".8"/><circle cx="15" cy="12" r=".8"/><circle cx="9" cy="18" r=".8"/><circle cx="15" cy="18" r=".8"/></svg></li><li class="stop"><span class="swatch" style="--swatch:#91d8bd"></span><span class="mono">#91D8BD</span><input aria-label="Stop start" value="48%"><input aria-label="Stop end" value="48%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="6" r=".8"/><circle cx="15" cy="6" r=".8"/><circle cx="9" cy="12" r=".8"/><circle cx="15" cy="12" r=".8"/><circle cx="9" cy="18" r=".8"/><circle cx="15" cy="18" r=".8"/></svg></li><li class="stop"><span class="swatch" style="--swatch:#d5ff78"></span><span class="mono">#D5FF78</span><input aria-label="Stop start" value="100%"><input aria-label="Stop end" value="100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="6" r=".8"/><circle cx="15" cy="6" r=".8"/><circle cx="9" cy="12" r=".8"/><circle cx="15" cy="12" r=".8"/><circle cx="9" cy="18" r=".8"/><circle cx="15" cy="18" r=".8"/></svg></li></ol><p class="small muted" style="margin-top:21px;line-height:1.6">Drag stops to find your balance.<br>Use two positions for a solid color band.</p></section></section>
+<section id="workspace" aria-label="Gradient canvas"><div class="row toolbar"><div class="group"><h2>Canvas</h2><span class="badge muted">Freeform</span></div><div class="group"><button class="icon" type="button" aria-label="grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></button><button class="icon" type="button" aria-label="expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg></button><button class="subtle">100% <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg></button></div></div><div class="art"></div></section></main><footer class="footer"><span>Made for the in-between colors.</span><span>GRADSPAN &nbsp; / &nbsp; GRADIENT STUDIO</span></footer>
+</body></html>

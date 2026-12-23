@@ -1,0 +1,70 @@
+#layersList {
+  border-right: 0.0625rem solid black;
+  max-width: 20rem;
+  padding: 0 1rem;
+  width: 100%;
+}
+
+#layersList ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  list-style-type: none;
+  padding: 0;
+}
+
+#layersList .stopColors > *:not(:last-child) {
+  margin-bottom: 0.5rem;
+}
+
+#layersList label.angle {
+  display: flex;
+  flex: 1;
+  position: relative;
+  min-height: 1.5rem;
+}
+
+#layersList label.angle > * {
+  vertical-align: middle;
+}
+
+#layersList label.angle::after,
+#layersList label.angle::before {
+  pointer-events: none;
+}
+
+#layersList label.angle::after {
+  aspect-ratio: 1;
+  border: 0.0625rem solid black;
+  border-radius: 50%;
+  content: '';
+  display: inline-block;
+  height: 1.5rem;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  vertical-align: middle;
+}
+
+#layersList label.angle::before {
+  background-color: black;
+  content: '';
+  height: 0.75rem;
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-100%) rotate(var(--angle));
+  transform-origin: bottom;
+  width: 0.0625rem;
+}
+
+#layersList label.angle input {
+  flex: 1;
+}
+
+#layersList .gradient .config {
+  align-items: center;
+  display: flex;
+  gap: 0.25rem;
+}

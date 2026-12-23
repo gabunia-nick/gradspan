@@ -1,0 +1,137 @@
+.css-export-dialog {
+  width: min(880px, calc(100vw - 32px));
+  height: min(720px, calc(100dvh - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: #28382d;
+  box-shadow: 0 20px 80px #182b3340;
+  overflow: hidden;
+}
+
+.css-export-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.css-export-dialog::backdrop {
+  background: #24382d66;
+  backdrop-filter: blur(2px);
+}
+
+.css-export-dialog .export-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px 18px;
+  flex-shrink: 0;
+}
+
+.css-export-dialog h2 {
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.css-export-dialog .export-heading p {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.css-export-dialog .export-heading .icon-button {
+  flex-shrink: 0;
+}
+
+.css-export-dialog .export-code {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  margin: 0 24px;
+}
+
+.css-export-dialog textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #f5f7f2;
+  color: #304a3a;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.7;
+  tab-size: 2;
+  resize: none;
+  overflow: auto;
+}
+
+.css-export-dialog .export-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 24px 22px;
+  flex-shrink: 0;
+}
+
+.css-export-dialog .export-status {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.css-export-dialog .export-status code {
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.css-export-dialog .export-status.error {
+  color: #a6463c;
+}
+
+.css-export-dialog .primary {
+  flex-shrink: 0;
+}
+
+@media (max-width: 540px) {
+  .css-export-dialog {
+    width: calc(100vw - 20px);
+    height: calc(100dvh - 20px);
+    max-height: calc(100dvh - 20px);
+    border-radius: 10px;
+  }
+
+  .css-export-dialog .export-heading {
+    padding: 18px 16px 14px;
+  }
+
+  .css-export-dialog .export-code {
+    margin: 0 16px;
+  }
+
+  .css-export-dialog textarea {
+    padding: 12px;
+    font-size: 11px;
+  }
+
+  .css-export-dialog .export-actions {
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .css-export-dialog .export-status {
+    font-size: 11px;
+  }
+
+  .css-export-dialog .primary {
+    padding-inline: 12px;
+  }
+}

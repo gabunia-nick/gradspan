@@ -1,0 +1,63 @@
+#root {
+  position: relative;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#studioHeader {
+  flex-shrink: 0;
+}
+
+#builder {
+  min-height: 0;
+  overflow: hidden;
+}
+
+#inspector {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #b8c6ad transparent;
+}
+
+#inspector > * {
+  flex-shrink: 0;
+}
+
+#workspace.responsive-workspace:not(.expanded) {
+  min-height: 0;
+  overflow: hidden;
+}
+
+#workspace.responsive-workspace:not(.expanded) .canvas-frame {
+  min-height: 0;
+  height: auto;
+  flex: 1;
+}
+
+#workspace .canvas-toolbar {
+  flex-shrink: 0;
+}
+
+@media (max-width: 720px) {
+  #workspace.responsive-workspace:not(.expanded) {
+    flex: 0 0 clamp(300px, 52dvh, 440px);
+    padding: 12px 18px;
+  }
+
+  #workspace.responsive-workspace:not(.expanded) .canvas-toolbar {
+    margin-bottom: 12px;
+  }
+
+  #workspace:not(.expanded) .breakpoint-controls {
+    margin-bottom: 8px;
+  }
+
+  #inspector {
+    flex: 1;
+  }
+}

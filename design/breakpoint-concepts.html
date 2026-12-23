@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gradspan breakpoint concepts</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font-sans,Arial,sans-serif);color:var(--foreground,#25372d)}
+main{max-width:880px;margin:auto}
+article+article{margin-top:24px}
+h2{font-size:17px;letter-spacing:-.4px;margin:0 0 6px}
+h2 span{font:13px monospace;opacity:.65;margin-right:10px}
+p{font-size:13px;line-height:1.45;margin:0 0 12px;opacity:.83}
+.studio{--green:#254b39;--line:#dee5d6;background:#f6f7f3;border:1px solid var(--line);border-radius:var(--radius,12px);display:grid;grid-template-columns:30% 1fr;color:#28382d;overflow:hidden;font:13px 'IBM Plex Sans',Arial,sans-serif}
+section{padding:16px;min-width:0}
+.inspector{background:white;border-right:1px solid var(--line)}
+h3{font-size:16px;letter-spacing:-.4px;margin:0 0 12px}
+h3 small{font:11px monospace;color:#69786c;margin-left:6px}
+.layer,.scope{display:flex;gap:9px;align-items:center;padding:9px;border:1px solid var(--line);border-radius:6px;margin-bottom:7px;font-size:12px}
+.layer:has(+ .layer){background:#f0f5ed;border-color:#abc09b}
+i{display:block;width:31px;height:31px;border-radius:5px;flex:none}
+small{display:block;color:#657567;font:11px Arial,sans-serif;margin-top:4px}
+button{cursor:pointer;font:inherit;color:var(--green);border:1px solid var(--line);border-radius:6px;background:white;padding:8px}
+button:hover{border-color:#66815f;background:#f5faf2}
+button:focus-visible{outline:2px solid #526ad4}
+nav,.tools{display:flex;gap:6px;align-items:center}
+nav{background:#e8ede2;border:1px solid var(--line);border-radius:8px;padding:4px;gap:3px}
+nav button{flex:1;background:transparent;border-color:transparent;font-size:12px;padding:6px 3px}
+nav small{font:10px monospace}
+nav button[aria-pressed=true]{background:white;border-color:#a6bc95;font-weight:600}
+nav .add{border:1px dashed #93a88b;font-weight:600;min-height:42px}
+.tools{margin:12px 0;font-size:11px;color:#586856}
+input{min-width:30px;flex:1;accent-color:var(--green);cursor:ew-resize}
+output{font:11px monospace;background:white;border:1px solid var(--line);padding:6px;border-radius:5px}
+.stage{display:grid;place-items:center;height:140px;background:radial-gradient(#ced8c8 .8px,transparent 1px) 0 0/10px 10px}
+.art{height:140px;border-radius:5px;box-shadow:0 3px 8px #30482b18}
+.scope{background:#edf4e8;color:var(--green);margin-bottom:13px;border-left:3px solid #588154;line-height:1.3}
+.scope small{line-height:1.35}
+.reset{width:100%;margin-top:6px;font-size:12px}
+#v1 .reset{background:var(--green);color:white}
+@media(max-width:560px){
+.studio{display:flex;flex-direction:column}
+section{padding:10px}
+.inspector{display:flex;align-items:center;gap:7px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+h3,.layer,.scope,.reset{margin:0}
+.layer{padding:4px}
+.layer span,h3 small{display:none}
+.reset{width:auto;margin-left:auto}
+.scope{width:100%;padding:6px}
+.scope small{display:inline;margin-left:6px}
+nav button{font-size:11px}
+}
+</style>
+<main></main>
+<script>
+const options=[
+['Start on Base','New compositions open at 390 px. Select Medium, then try New to return to Base.',390],
+['Add breakpoints when needed','Drag the width slider past 640 px. Base stays active until you add Medium.',800],
+['Keep the editing scope visible','Resize across 640 or 1024 px. The inspector tells you where the next edit will apply.',800]
+]
+const labels=['Base','Medium','Wide'],sizes=[390,800,1200],rules=['Default','W ≥ 640 px','W ≥ 1024 px']
+options.forEach(([title,desc,width],idx)=>{
+let count=idx===1?1:3
+const a=document.createElement('article')
+a.id='v'+(idx+1)
+a.innerHTML='<h2><span>0'+(idx+1)+'</span>'+title+'</h2><p>'+desc+'</p><div class="studio"><section class="inspector"><div class="scope" aria-live="polite"></div><h3>Layers <small>02</small></h3><div class="layer"><i></i><span>Sunlight<small>Radial · ellipse</small></span></div><div class="layer"><i></i><span>Horizon<small>Linear · 155°</small></span></div></section><section><nav aria-label="'+title+'"></nav><div class="tools">Width <input aria-label="Preview width in '+title+'" type="range" min="320" max="1440"><output></output></div><div class="stage"><div class="art"></div></div></section></div>'
+document.querySelector('main').append(a)
+const q=s=>a.querySelector(s),nav=q('nav'),slider=q('input')
+if(idx!==2)q('.scope').remove()
+function reset(){width=options[idx][2];if(idx===1)count=1;draw()}
+if(idx!==2){let b=document.createElement('button');b.className='reset';b.textContent=idx?'Reset demo':'＋ New';b.onclick=reset;q('.inspector').append(b)}
+function draw(){
+const current=Math.min(count-1,width>=1024?2:width>=640?1:0)
+slider.value=width;q('output').textContent=width+' px'
+if(nav.dataset.count!=count){
+nav.dataset.count=count;nav.replaceChildren()
+for(let i=0;i<count;i++){let b=document.createElement('button');b.innerHTML=labels[i]+'<small>'+rules[i]+'</small>';b.onclick=()=>{width=sizes[i];draw()};nav.append(b)}
+if(count<3){let b=document.createElement('button');b.className='add';b.textContent='＋ Add '+labels[count];b.onclick=()=>{width=Math.max(width,sizes[count]);count++;draw();nav.children[count-1].focus()};nav.append(b)}
+}
+for(let i=0;i<count;i++)nav.children[i].setAttribute('aria-pressed',i===current)
+if(idx===2)q('.scope').innerHTML='<div><b>Editing '+labels[current]+'</b><small>'+['All sizes unless overridden','Widths ≥ 640 px unless overridden','Widths ≥ 1024 px'][current]+'</small></div>'
+const glow='radial-gradient(ellipse 68% 93% at '+[27,54,76][idx===2?current:idx]+'% 80%,#ffefad 0%,#ffb87a 26%,#ff7f8580 60%,transparent 89%)',sky='linear-gradient(155deg,#232c6c 2%,#695ad1 37%,#ca8ddf 67%,#fc8486)'
+q('i').style.background=glow;q('.layer + .layer i').style.background=sky
+q('.art').style.background=glow+','+sky;q('.art').style.width=(32+width/1440*68)+'%'
+}
+slider.oninput=()=>{width=+slider.value;draw()};draw()
+})
+</script></html>

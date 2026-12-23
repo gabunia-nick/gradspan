@@ -1,0 +1,26 @@
+.stopColor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.stopColor .colorsList {
+  display: flex;
+  flex-direction: column;
+}
+
+.stopColor .color {
+  background: transparent;
+  border: 0.0625rem solid black;
+  border-radius: 0.25rem;
+  width: 2rem;
+  padding: 0.25rem;
+}
+
+.stopColor .color::before {
+  background-color: var(--selected-color);
+  border-radius: 0.25rem;
+  content: '';
+  display: block;
+  height: 100%;
+}
