@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useGradientContext } from 'contexts/GradientsContext/context';
 import Icon from 'components/Icon';
-import { SourceLink } from 'components/ProjectLinks';
 import CssExportDialog from 'components/CssExportDialog';
 
 const Header = () => {
@@ -31,7 +30,7 @@ const Header = () => {
   return (
     <>
       <header id="studioHeader">
-        <div className="brand"><h1>gradspan</h1><SourceLink /></div>
+        <h1>gradspan</h1>
         <div className="actions">
           <button type="button" className="new-composition" aria-label="New composition" title="New composition (undoable)" onClick={newComposition}>
             <Icon name="plus" /><span>New</span>

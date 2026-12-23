@@ -67,6 +67,7 @@ button:disabled {
 }
 
 button:focus-visible,
+.project-links a:focus-visible,
 .stop-handle:focus-visible,
 input:focus-visible,
 select:focus-visible {
@@ -1071,26 +1072,20 @@ button.primary:hover:not(:disabled) {
   }
 }
 
-#studioHeader .brand,
 .project-links,
 .project-links .license-links {
   display: flex;
   align-items: center;
-  gap: 14px;
 }
 
-#studioHeader .brand,
 .project-links {
+  gap: 12px;
   font-size: 12px;
-}
-
-.project-links {
   justify-content: center;
   margin-top: auto;
   padding: 12px;
 }
 
-#studioHeader .brand a,
 .project-links a,
 .project-links > button {
   color: var(--accent);
@@ -1144,13 +1139,8 @@ button.primary:hover:not(:disabled) {
 }
 
 .project-links .license-links {
+  gap: 14px;
   margin-top: 16px;
   flex-wrap: wrap;
   font-size: 13px;
-}
-
-@media (max-width: 600px) {
-  #studioHeader .brand a {
-    display: none;
-  }
 }

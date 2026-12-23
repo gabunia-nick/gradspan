@@ -3,9 +3,10 @@ import Icon from 'components/Icon';
 import licenseUrl from '../../../LICENSE?url';
 import cssLicenseUrl from '../../../EXPORTED_CSS_LICENSE.txt?url&no-inline';
 
-const sourceUrl = import.meta.env.VITE_SOURCE_URL || import.meta.env.GITHUB_SOURCE_URL;
+const sourceUrl = import.meta.env.VITE_SOURCE_URL || import.meta.env.GITHUB_SOURCE_URL ||
+  (import.meta.env.DEV ? 'https://github.com/gabunia-nick/gradspan' : '');
 
-export const SourceLink = () => sourceUrl ? (
+const SourceLink = () => sourceUrl ? (
   <a href={sourceUrl} target="_blank" rel="noopener noreferrer">Source code</a>
 ) : null;
 
@@ -14,10 +15,10 @@ export const LicenseFooter = () => {
 
   return (
     <footer className="project-links">
-      <button type="button" aria-haspopup="dialog" aria-label="Source and license"
-        title="Source and license" onClick={() => dialog.current?.showModal()}>
+      <button type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
         <Icon name="info" />License
       </button>
+      <SourceLink />
       <dialog ref={dialog} aria-labelledby="license-heading">
         <div className="popover-heading">
           <h2 id="license-heading">Gradspan</h2>
